@@ -286,7 +286,7 @@ public class BdfFontTests
             FC00
             ENDCHAR
             ENDFONT
-            """.Replace("\r\n", "\n"), font.DumpToString().TrimEnd());
+            """.ReplaceLineEndings("\n"), font.DumpToString().TrimEnd());
     }
 
     [Fact]
@@ -318,7 +318,7 @@ public class BdfFontTests
             FC
             ENDCHAR
             ENDFONT
-            """.Replace("\r\n", "\n"), font.DumpToString().TrimEnd());
+            """.ReplaceLineEndings("\n"), font.DumpToString().TrimEnd());
     }
 
     [Fact]

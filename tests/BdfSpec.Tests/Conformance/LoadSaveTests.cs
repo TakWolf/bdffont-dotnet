@@ -16,6 +16,6 @@ public class LoadSaveTests
         var savePath = Path.Combine(PathUtil.CreateTempDir(), fontFileName);
         var font = BdfFont.Load(loadPath);
         font.Save(savePath);
-        Assert.Equal(File.ReadAllText(loadPath).Replace("\r\n", "\n").Replace("\nBITMAP \n", "\nBITMAP\n"), File.ReadAllText(savePath));
+        Assert.Equal(File.ReadAllText(loadPath).ReplaceLineEndings("\n").Replace("\nBITMAP \n", "\nBITMAP\n"), File.ReadAllText(savePath));
     }
 }

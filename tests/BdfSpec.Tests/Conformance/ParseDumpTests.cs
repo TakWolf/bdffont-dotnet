@@ -12,6 +12,6 @@ public class ParseDumpTests
     {
         var data = File.ReadAllText(Path.Combine("assets", fontDir, fontFileName));
         var font = BdfFont.Parse(data);
-        Assert.Equal(data.Replace("\r\n", "\n").Replace("\nBITMAP \n", "\nBITMAP\n"), font.DumpToString());
+        Assert.Equal(data.ReplaceLineEndings("\n").Replace("\nBITMAP \n", "\nBITMAP\n"), font.DumpToString());
     }
 }
