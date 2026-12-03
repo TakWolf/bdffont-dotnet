@@ -1,6 +1,6 @@
 # BdfFont.NET
 
-[![.NET](https://img.shields.io/badge/dotnet-8.0-mediumpurple?style=flat-square)](https://dotnet.microsoft.com)
+[![.NET](https://img.shields.io/badge/dotnet-10.0-mediumpurple?style=flat-square)](https://dotnet.microsoft.com)
 [![NuGet](https://img.shields.io/nuget/v/BdfFont?style=flat-square)](https://www.nuget.org/packages/BdfFont)
 
 A library for handling [Glyph Bitmap Distribution Format (BDF) Fonts](https://en.wikipedia.org/wiki/Glyph_Bitmap_Distribution_Format).
