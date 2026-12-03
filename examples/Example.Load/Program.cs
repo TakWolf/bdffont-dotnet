@@ -22,7 +22,7 @@ foreach (var glyph in font.Glyphs)
     Console.WriteLine($"offset: {glyph.Offset}");
     foreach (var bitmapRow in glyph.Bitmap)
     {
-        var text = string.Join("", bitmapRow).Replace("0", "  ").Replace("1", "██");
+        var text = string.Concat(bitmapRow).Replace("0", "  ").Replace("1", "██");
         Console.WriteLine($"{text}*");
     }
     Console.WriteLine();
