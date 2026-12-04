@@ -65,7 +65,7 @@ public class BdfFontTests
     {
         var font = new BdfFont();
 
-        var e = Assert.Throws<BdfXlfdException>(() => font.UpdateByNameAsXlfd());
+        var e = Assert.Throws<BdfXlfdException>(font.UpdateByNameAsXlfd);
         Assert.Equal("Must start with '-'.", e.Message);
 
         font.Name = "--------------";
@@ -169,7 +169,7 @@ public class BdfFontTests
     {
         var font = new BdfFont();
         font.Comments.Add("Hello\nWorld");
-        var e = Assert.Throws<BdfDumpException>(() => font.DumpToString());
+        var e = Assert.Throws<BdfDumpException>(font.DumpToString);
         Assert.Equal("Tail cannot be multi-line string.", e.Message);
     }
 
@@ -178,7 +178,7 @@ public class BdfFontTests
     {
         var font = new BdfFont();
         font.Properties["ABC"] = "Hello\nWorld";
-        var e = Assert.Throws<BdfDumpException>(() => font.DumpToString());
+        var e = Assert.Throws<BdfDumpException>(font.DumpToString);
         Assert.Equal("Property value cannot be multi-line string.", e.Message);
     }
 
@@ -187,7 +187,7 @@ public class BdfFontTests
     {
         var font = new BdfFont();
         font.Properties.Comments.Add("Hello\nWorld");
-        var e = Assert.Throws<BdfDumpException>(() => font.DumpToString());
+        var e = Assert.Throws<BdfDumpException>(font.DumpToString);
         Assert.Equal("Tail cannot be multi-line string.", e.Message);
     }
 
@@ -199,7 +199,7 @@ public class BdfFontTests
             name: "A",
             encoding: 65,
             comments: ["Hello\nWorld"]));
-        var e = Assert.Throws<BdfDumpException>(() => font.DumpToString());
+        var e = Assert.Throws<BdfDumpException>(font.DumpToString);
         Assert.Equal("Tail cannot be multi-line string.", e.Message);
     }
 
