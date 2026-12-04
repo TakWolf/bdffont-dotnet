@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AssemblyName>BdfFont</AssemblyName>
+        <IsAotCompatible>true</IsAotCompatible>
 
         <Title>BdfFont</Title>
         <Description>A library for handling Glyph Bitmap Distribution Format (BDF) Fonts</Description>
