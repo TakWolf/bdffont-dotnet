@@ -1,6 +1,6 @@
 using BdfSpec.Errors;
 
-namespace BdfSpec.Tests.Conformance;
+namespace BdfSpec.Tests;
 
 public class DamagedTests
 {
