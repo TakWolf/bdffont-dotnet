@@ -67,7 +67,7 @@ internal static partial class BdfUtil
         var parts = RegexBlanks().Split(tail);
         for (var i = 0; i < parts.Length; i++)
         {
-            values[i] = int.Parse(parts[i]);
+            values[i] = int.Parse(parts[i], CultureInfo.InvariantCulture);
         }
     }
 
@@ -78,7 +78,7 @@ internal static partial class BdfUtil
             return tail[1..^1].Replace("\"\"", "\"");
         }
 
-        if (int.TryParse(tail, out var value))
+        if (int.TryParse(tail, CultureInfo.InvariantCulture, out var value))
         {
             return value;
         }
@@ -136,7 +136,7 @@ internal static partial class BdfUtil
                     for (var i = 0; i < glyphWidth; i += 4)
                     {
                         var start = i / 4;
-                        var b = start < word.Length ? byte.Parse(word.AsSpan(start, 1), NumberStyles.HexNumber) : 0;
+                        var b = start < word.Length ? byte.Parse(word.AsSpan(start, 1), NumberStyles.HexNumber, CultureInfo.InvariantCulture) : 0;
                         for (var shift = 0; shift < 4 && i + shift < glyphWidth; shift++)
                         {
                             bitmapRow.Add((byte)((b >> (3 - shift)) & 1));
@@ -165,7 +165,7 @@ internal static partial class BdfUtil
             switch (word)
             {
                 case WordEncoding:
-                    encoding = int.Parse(tail);
+                    encoding = int.Parse(tail, CultureInfo.InvariantCulture);
                     break;
                 case WordSWidth:
                     ConvertTailToInts(tail, intValues);
@@ -180,7 +180,7 @@ internal static partial class BdfUtil
                     boundingBox = (intValues[0], intValues[1], intValues[2], intValues[3]);
                     break;
                 case WordAttributes:
-                    attributes = ushort.Parse(tail, NumberStyles.HexNumber);
+                    attributes = ushort.Parse(tail, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
                     break;
                 case WordComment:
                     comments.Add(tail);
@@ -254,10 +254,10 @@ internal static partial class BdfUtil
                     boundingBox = (intValues[0], intValues[1], intValues[2], intValues[3]);
                     break;
                 case WordStartProperties:
-                    properties = ParsePropertiesSegment(lines, int.Parse(tail));
+                    properties = ParsePropertiesSegment(lines, int.Parse(tail, CultureInfo.InvariantCulture));
                     break;
                 case WordChars:
-                    glyphCount = int.Parse(tail);
+                    glyphCount = int.Parse(tail, CultureInfo.InvariantCulture);
                     glyphs.EnsureCapacity(glyphCount.Value);
                     break;
                 case WordStartChar:
@@ -346,7 +346,7 @@ internal static partial class BdfUtil
     {
         writer.Write(word);
         writer.Write(' ');
-        writer.Write(value);
+        writer.Write(value.ToString(CultureInfo.InvariantCulture));
         writer.Write('\n');
     }
 
@@ -354,9 +354,9 @@ internal static partial class BdfUtil
     {
         writer.Write(word);
         writer.Write(' ');
-        writer.Write(value1);
+        writer.Write(value1.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value2);
+        writer.Write(value2.ToString(CultureInfo.InvariantCulture));
         writer.Write('\n');
     }
 
@@ -364,11 +364,11 @@ internal static partial class BdfUtil
     {
         writer.Write(word);
         writer.Write(' ');
-        writer.Write(value1);
+        writer.Write(value1.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value2);
+        writer.Write(value2.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value3);
+        writer.Write(value3.ToString(CultureInfo.InvariantCulture));
         writer.Write('\n');
     }
 
@@ -376,13 +376,13 @@ internal static partial class BdfUtil
     {
         writer.Write(word);
         writer.Write(' ');
-        writer.Write(value1);
+        writer.Write(value1.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value2);
+        writer.Write(value2.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value3);
+        writer.Write(value3.ToString(CultureInfo.InvariantCulture));
         writer.Write(' ');
-        writer.Write(value4);
+        writer.Write(value4.ToString(CultureInfo.InvariantCulture));
         writer.Write('\n');
     }
 
@@ -404,7 +404,7 @@ internal static partial class BdfUtil
         }
         else
         {
-            writer.Write(value.AsInt());
+            writer.Write(value.AsInt().ToString(CultureInfo.InvariantCulture));
         }
         writer.Write('\n');
     }

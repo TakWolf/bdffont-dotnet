@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using BdfSpec.Errors;
@@ -477,7 +478,7 @@ public partial class BdfProperties : IDictionary<string, BdfPropertyValue>, ILis
                 }
                 else
                 {
-                    value = int.Parse(part);
+                    value = int.Parse(part, CultureInfo.InvariantCulture);
                 }
             }
             SetValue(key, value);
