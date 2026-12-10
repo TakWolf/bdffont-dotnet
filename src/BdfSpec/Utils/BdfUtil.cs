@@ -78,12 +78,7 @@ internal static partial class BdfUtil
             return tail[1..^1].Replace("\"\"", "\"");
         }
 
-        if (int.TryParse(tail, CultureInfo.InvariantCulture, out var value))
-        {
-            return value;
-        }
-
-        return tail;
+        return int.TryParse(tail, CultureInfo.InvariantCulture, out var value) ? value : tail;
     }
 
     private static BdfProperties ParsePropertiesSegment(IEnumerator<(string, string)> lines, int count)
