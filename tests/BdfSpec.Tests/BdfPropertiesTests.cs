@@ -94,7 +94,7 @@ public class BdfPropertiesTests
     {
         var properties = new BdfProperties();
 
-        const string fontName = "-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1";
+        const string fontName = "-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-~68-ISO8859-1";
         properties.UpdateByXlfd(fontName);
         Assert.Equal("Bitstream", properties.Foundry);
         Assert.Equal("Charter", properties.FamilyName);
@@ -107,7 +107,7 @@ public class BdfPropertiesTests
         Assert.Equal(75, properties.ResolutionX);
         Assert.Equal(75, properties.ResolutionY);
         Assert.Equal("P", properties.Spacing);
-        Assert.Equal(68, properties.AverageWidth);
+        Assert.Equal(-68, properties.AverageWidth);
         Assert.Equal("ISO8859", properties.CharsetRegistry);
         Assert.Equal("1", properties.CharsetEncoding);
         Assert.Equal(fontName, properties.ToXlfd());
