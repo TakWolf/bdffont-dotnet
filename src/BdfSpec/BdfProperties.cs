@@ -441,6 +441,10 @@ public partial class BdfProperties : IDictionary<string, BdfPropertyValue>, ILis
             {
                 CheckXlfdStringValue(key, value);
             }
+            else
+            {
+                value = value.Replace('-', '~');
+            }
             xlfd.Append('-');
             xlfd.Append(value);
         }
@@ -478,7 +482,7 @@ public partial class BdfProperties : IDictionary<string, BdfPropertyValue>, ILis
                 }
                 else
                 {
-                    value = int.Parse(part, CultureInfo.InvariantCulture);
+                    value = int.Parse(part.Replace('~', '-'), CultureInfo.InvariantCulture);
                 }
             }
             SetValue(key, value);
