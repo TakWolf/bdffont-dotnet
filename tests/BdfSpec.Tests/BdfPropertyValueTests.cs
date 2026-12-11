@@ -3,7 +3,7 @@ namespace BdfSpec.Tests;
 public class BdfPropertyValueTests
 {
     [Fact]
-    public void TestValue1()
+    public void TestIntegerValueAccess()
     {
         var value = new BdfPropertyValue(42);
         Assert.True(value.IsInt);
@@ -13,7 +13,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue2()
+    public void TestStringValueAccess()
     {
         var value = new BdfPropertyValue("hello");
         Assert.True(value.IsString);
@@ -23,13 +23,13 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue3()
+    public void TestRejectNullStringValue()
     {
         Assert.Throws<ArgumentNullException>(() => new BdfPropertyValue(null!));
     }
 
     [Fact]
-    public void TestValue4()
+    public void TestDefaultValueIsIntegerZero()
     {
         BdfPropertyValue value = default;
         Assert.True(value.IsInt);
@@ -37,7 +37,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue5()
+    public void TestDeconstructIntegerValue()
     {
         var value = new BdfPropertyValue(42);
         var (intValue, stringValue) = value;
@@ -46,7 +46,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue6()
+    public void TestDeconstructStringValue()
     {
         var value = new BdfPropertyValue("hello");
         var (intValue, stringValue) = value;
@@ -55,7 +55,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue7()
+    public void TestImplicitConversionFromInteger()
     {
         BdfPropertyValue value = 42;
         Assert.True(value.IsInt);
@@ -63,7 +63,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue8()
+    public void TestImplicitConversionFromString()
     {
         BdfPropertyValue value = "hello";
         Assert.True(value.IsString);
@@ -71,28 +71,28 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestValue9()
+    public void TestExplicitConversionToInteger()
     {
         var value = (int)new BdfPropertyValue(42);
         Assert.Equal(42, value);
     }
 
     [Fact]
-    public void TestValue10()
+    public void TestExplicitConversionToString()
     {
         var value = (string)new BdfPropertyValue("hello");
         Assert.Equal("hello", value);
     }
 
     [Fact]
-    public void TestValue11()
+    public void TestExplicitConversionRejectsWrongValueType()
     {
         Assert.Throws<InvalidOperationException>(() => (string)new BdfPropertyValue(42));
         Assert.Throws<InvalidOperationException>(() => (int)new BdfPropertyValue("hello"));
     }
 
     [Fact]
-    public void TestEquals1()
+    public void TestEqualIntegersCompareEqual()
     {
         var a = new BdfPropertyValue(42);
         var b = new BdfPropertyValue(42);
@@ -103,7 +103,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestEquals2()
+    public void TestDifferentIntegersCompareUnequal()
     {
         var a = new BdfPropertyValue(1);
         var b = new BdfPropertyValue(42);
@@ -114,7 +114,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestEquals3()
+    public void TestEqualStringsCompareEqual()
     {
         var a = new BdfPropertyValue("hello");
         var b = new BdfPropertyValue("hello");
@@ -125,7 +125,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestEquals4()
+    public void TestDifferentStringsCompareUnequal()
     {
         var a = new BdfPropertyValue("hello");
         var b = new BdfPropertyValue("world");
@@ -136,7 +136,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestEquals5()
+    public void TestIntegerComparesUnequalToString()
     {
         var a = new BdfPropertyValue(42);
         var b = new BdfPropertyValue("hello");
@@ -147,7 +147,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestEquals6()
+    public void TestStringComparesUnequalToInteger()
     {
         var a = new BdfPropertyValue("hello");
         var b = new BdfPropertyValue(42);
@@ -158,7 +158,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestGetHashCode1()
+    public void TestEqualIntegersHaveEqualHashCodes()
     {
         var a = new BdfPropertyValue(42);
         var b = new BdfPropertyValue(42);
@@ -166,7 +166,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestGetHashCode2()
+    public void TestEqualStringsHaveEqualHashCodes()
     {
         var a = new BdfPropertyValue("hello");
         var b = new BdfPropertyValue("hello");
@@ -174,7 +174,7 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestGetHashCode3()
+    public void TestIntegerAndStringHashCodesDiffer()
     {
         var a = new BdfPropertyValue(42);
         var b = new BdfPropertyValue("hello");
@@ -182,14 +182,14 @@ public class BdfPropertyValueTests
     }
 
     [Fact]
-    public void TestToString1()
+    public void TestIntegerStringRepresentation()
     {
         var value = new BdfPropertyValue(42);
         Assert.Equal("42", value.ToString());
     }
 
     [Fact]
-    public void TestToString2()
+    public void TestStringValueRepresentation()
     {
         var value = new BdfPropertyValue("hello");
         Assert.Equal("hello", value.ToString());
