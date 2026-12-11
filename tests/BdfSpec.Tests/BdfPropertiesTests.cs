@@ -5,7 +5,7 @@ namespace BdfSpec.Tests;
 public class BdfPropertiesTests
 {
     [Fact]
-    public void TestProperties1()
+    public void TestInitializeProperties()
     {
         var properties = new BdfProperties(new Dictionary<string, BdfPropertyValue>
         {
@@ -25,7 +25,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties2()
+    public void TestXlfdProperties()
     {
         var properties = new BdfProperties();
 
@@ -90,7 +90,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties3()
+    public void TestUpdateByXlfdWithNegativeAverageWidth()
     {
         var properties = new BdfProperties();
 
@@ -114,7 +114,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties4()
+    public void TestUpdateByXlfdWithEmptyFields()
     {
         var properties = new BdfProperties();
 
@@ -138,7 +138,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties5()
+    public void TestUpdateByXlfdRejectsMissingLeadingHyphen()
     {
         var properties = new BdfProperties();
 
@@ -147,7 +147,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties6()
+    public void TestUpdateByXlfdRejectsInvalidFieldCount()
     {
         var properties = new BdfProperties();
 
@@ -156,7 +156,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties7()
+    public void TestMetricProperties()
     {
         var properties = new BdfProperties();
 
@@ -192,7 +192,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties8()
+    public void TestMetadataProperties()
     {
         var properties = new BdfProperties();
 
@@ -212,7 +212,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties9()
+    public void TestCaseInsensitiveKeys()
     {
         var properties = new BdfProperties();
 
@@ -222,7 +222,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties10()
+    public void TestRejectInvalidKey()
     {
         var properties = new BdfProperties();
 
@@ -231,7 +231,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties11()
+    public void TestSetNullValue()
     {
         var properties = new BdfProperties();
 
@@ -240,7 +240,7 @@ public class BdfPropertiesTests
     }
 
     [Fact]
-    public void TestProperties12()
+    public void TestRejectInvalidValueTypes()
     {
         var properties = new BdfProperties();
 

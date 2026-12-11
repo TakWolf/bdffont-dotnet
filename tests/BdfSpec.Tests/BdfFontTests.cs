@@ -5,7 +5,7 @@ namespace BdfSpec.Tests;
 public class BdfFontTests
 {
     [Fact]
-    public void TestFont1()
+    public void TestFontGeometryProperties()
     {
         var font = new BdfFont();
 
@@ -34,7 +34,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestFont2()
+    public void TestGenerateNameAsXlfd()
     {
         var font = new BdfFont();
 
@@ -61,7 +61,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestFont3()
+    public void TestUpdateByNameAsXlfd()
     {
         var font = new BdfFont();
 
@@ -165,7 +165,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestMultiLine1()
+    public void TestDumpRejectsMultilineFontComments()
     {
         var font = new BdfFont();
         font.Comments.Add("Hello\nWorld");
@@ -174,7 +174,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestMultiLine2()
+    public void TestDumpRejectsMultilinePropertyValues()
     {
         var font = new BdfFont();
         font.Properties["ABC"] = "Hello\nWorld";
@@ -183,7 +183,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestMultiLine3()
+    public void TestDumpRejectsMultilinePropertyComments()
     {
         var font = new BdfFont();
         font.Properties.Comments.Add("Hello\nWorld");
@@ -192,7 +192,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestMultiLine4()
+    public void TestDumpRejectsMultilineGlyphComments()
     {
         var font = new BdfFont();
         font.Glyphs.Add(new BdfGlyph(
@@ -204,7 +204,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestParseBitmap1()
+    public void TestParseBitmapPadsShortRows()
     {
         var font = BdfFont.Parse(
             """
@@ -231,7 +231,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestParseBitmap2()
+    public void TestParseBitmapTruncatesRowsToGlyphWidth()
     {
         var font = BdfFont.Parse(
             """
@@ -258,7 +258,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestDumpBitmap1()
+    public void TestDumpBitmapPadsShortRowsAndNormalizesNonzeroPixels()
     {
         var font = new BdfFont();
         font.Glyphs.Add(new BdfGlyph(
@@ -290,7 +290,7 @@ public class BdfFontTests
     }
 
     [Fact]
-    public void TestDumpBitmap2()
+    public void TestDumpBitmapTruncatesRowsToGlyphWidth()
     {
         var font = new BdfFont();
         font.Glyphs.Add(new BdfGlyph(
