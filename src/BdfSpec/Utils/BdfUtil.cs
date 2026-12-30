@@ -71,16 +71,6 @@ internal static partial class BdfUtil
         }
     }
 
-    private static BdfPropertyValue ConvertTailToPropertyValue(string tail)
-    {
-        if (tail.StartsWith('"') && tail.EndsWith('"'))
-        {
-            return tail[1..^1].Replace("\"\"", "\"");
-        }
-
-        return int.TryParse(tail, CultureInfo.InvariantCulture, out var value) ? value : tail;
-    }
-
     private static BdfProperties ParsePropertiesSegment(IEnumerator<(string, string)> lines, int count)
     {
         var properties = new BdfProperties(count);
@@ -100,14 +90,20 @@ internal static partial class BdfUtil
                     properties.Comments.Add(tail);
                     break;
                 default:
-                    var value = ConvertTailToPropertyValue(tail);
-                    try
+                    if (tail.StartsWith('"') && tail.EndsWith('"'))
                     {
-                        properties[word] = value;
+                        properties[word] = tail[1..^1].Replace("\"\"", "\"");
                     }
-                    catch (BdfValueException)
+                    else
                     {
-                        properties[word] = value.ToString();
+                        try
+                        {
+                            properties[word] = int.TryParse(tail, CultureInfo.InvariantCulture, out var value) ? value : tail;
+                        }
+                        catch (BdfValueException)
+                        {
+                            properties[word] = tail;
+                        }
                     }
                     break;
             }
